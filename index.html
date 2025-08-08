@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bana bir şans daha verir misin?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #ffe6e6, #fff);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #container {
+      text-align: center;
+    }
+
+    h1 {
+      color: #ff3366;
+      font-size: 3em;
+    }
+
+    .button {
+      border: none;
+      border-radius: 30px;
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 1.5em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background-color: #66ff66;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ff6666;
+      color: white;
+      position: relative;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: floatUp 3s linear infinite;
+      opacity: 0.7;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      top: 0;
+      left: -10px;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(45deg); opacity: 0.7; }
+      100% { transform: translateY(-100vh) rotate(45deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <h1>Bir kere daha deneyelim mi?</h1>
+    <button id="yesBtn" class="button">Evet, bir şans daha 💚</button>
+    <button id="noBtn" class="button">Hayır 😔</button>
+  </div>
+
+  <audio id="clickSound" src="https://cdn.pixabay.com/download/audio/2023/03/29/audio_b6965d5b4a.mp3?filename=pop-110315.mp3"></audio>
+  <audio id="sadSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_67ac8fdbdc.mp3?filename=sad-trombone-6347.mp3"></audio>
+  <audio id="loveSound" src="https://cdn.pixabay.com/download/audio/2022/03/08/audio_efb31a6df7.mp3?filename=romantic-6833.mp3"></audio>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const clickSound = document.getElementById("clickSound");
+    const sadSound = document.getElementById("sadSound");
+    const loveSound = document.getElementById("loveSound");
+
+    const noTexts = [
+      "Emin misin?",
+      "Gerçekten emin misin?",
+      "Bir daha düşün lütfen!",
+      "Hayır dersen çok üzülürüm...",
+      "Gerçekten çok üzülürüm",
+      "Çok ama çok üzülürüm",
+      "Peki tamam. Artık son...",
+      "😢",
+      ""
+    ];
+
+    let noClickCount = 0;
+
+    noBtn.addEventListener("click", () => {
+      clickSound.play();
+      sadSound.play();
+      if (noClickCount < noTexts.length) {
+        noBtn.innerText = noTexts[noClickCount];
+        noBtn.style.transform = `scale(${1 - noClickCount * 0.1})`;
+        noClickCount++;
+      }
+      if (noClickCount === noTexts.length) {
+        noBtn.remove();
+        yesBtn.style.position = "fixed";
+        yesBtn.style.top = "0";
+        yesBtn.style.left = "0";
+        yesBtn.style.width = "100vw";
+        yesBtn.style.height = "100vh";
+        yesBtn.style.fontSize = "4em";
+        yesBtn.style.zIndex = "9999";
+        yesBtn.style.borderRadius = "0";
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      loveSound.play();
+      document.getElementById("container").innerHTML =
+        "<h1>Teşekkür ederim! Bence bu sefer olacak 💖</h1>";
+      spawnHearts();
+    });
+
+    function spawnHearts() {
+      for (let i = 0; i < 50; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }
+    }
+  </script>
+</body>
+</html>
